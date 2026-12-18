@@ -16,6 +16,11 @@ const TEMPLATES = [
   "templates/appointment-accommodation.html",
 ];
 
+function countBlanks(html) {
+  const matches = html.match(/class="blank/g);
+  return matches ? matches.length : 0;
+}
+
 test("all four template files exist", () => {
   for (const file of TEMPLATES) {
     assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} exists`);
@@ -25,7 +30,6 @@ test("all four template files exist", () => {
 test("index.html exists and links to every template", () => {
   const index = read("index.html");
   for (const file of TEMPLATES) {
-    const name = path.basename(file, ".html");
     assert.ok(index.includes(file), `index.html links to ${file}`);
   }
 });
@@ -46,6 +50,15 @@ test("each template is valid HTML with required sections", () => {
     assert.ok(html.includes("class=\"disclaimer\""), `${file} has education disclaimer`);
     assert.ok(html.includes("Education only"), `${file} states education only`);
     assert.ok(html.includes("Asdale Dynamics, LLC"), `${file} credits Asdale Dynamics, LLC`);
+    assert.ok(html.includes("<span class=\"field-label\">RE:</span>"), `${file} has RE: line`);
+  }
+});
+
+test("each template has enough fill-in blanks to be useful", () => {
+  for (const file of TEMPLATES) {
+    const html = read(file);
+    const blanks = countBlanks(html);
+    assert.ok(blanks >= 8, `${file} has ${blanks} blanks, expected at least 8`);
   }
 });
 
@@ -56,10 +69,23 @@ test("each template includes step-by-step filing instructions", () => {
   }
 });
 
+test("no template contains placeholder dollar amounts", () => {
+  for (const file of TEMPLATES) {
+    const html = read(file);
+    assert.ok(!html.includes('$0.00'), `${file} should not contain $0.00 placeholder`);
+  }
+});
+
 test("README exists with Usage section and copy-paste commands", () => {
   const readme = read("README.md");
   assert.ok(/^## Usage/m.test(readme), "README has Usage section");
   assert.ok(/```/s.test(readme), "README contains code blocks");
+  assert.ok(/open /s.test(readme) || /xdg-open /s.test(readme) || /start /s.test(readme), "README has copy-paste open commands");
+});
+
+test("README credits Asdale Dynamics, LLC", () => {
+  const readme = read("README.md");
+  assert.ok(readme.includes("Asdale Dynamics, LLC"), "README credits Asdale Dynamics, LLC");
 });
 
 test("LICENSE exists with exact copyright line", () => {
