@@ -1,0 +1,14 @@
+{
+  "name": "free-medical-letter-kit",
+  "version": "1.0.0",
+  "description": "Free printable letter templates: medical records requests, bill disputes, insurance appeals, and appointment accommodation requests. Education only.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Asdale Dynamics, LLC",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

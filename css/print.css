@@ -1,0 +1,191 @@
+/*
+ * Free Medical Letter Kit - print styles
+ * Asdale Dynamics, LLC
+ * Education only - not legal or medical advice.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Georgia", "Times New Roman", serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f7f7f7;
+}
+
+.sheet {
+  max-width: 8.5in;
+  margin: 40px auto;
+  padding: 1in 1in 1in 1in;
+  background: white;
+  font-size: 11pt;
+  min-height: 11in;
+}
+
+header.banner {
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+.banner h1 {
+  margin: 0 0 4px 0;
+  font-size: 16pt;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.banner p {
+  margin: 0;
+  font-size: 9pt;
+  color: #444;
+}
+
+h2 {
+  font-size: 12pt;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #999;
+  padding-bottom: 3px;
+}
+
+p {
+  margin: 0 0 12px 0;
+  text-align: justify;
+}
+
+.blank {
+  display: inline-block;
+  border-bottom: 1px solid #1a1a1a;
+  min-width: 220px;
+  text-align: left;
+}
+
+.blank.short {
+  min-width: 120px;
+}
+
+.blank.date {
+  min-width: 140px;
+}
+
+.field-label {
+  font-weight: bold;
+}
+
+ul {
+  margin: 4px 0 14px 0;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+  text-align: justify;
+}
+
+.checkbox {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #1a1a1a;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.signature {
+  margin-top: 34px;
+  page-break-inside: avoid;
+}
+
+.signature .sign-line {
+  border-top: 1px solid #1a1a1a;
+  width: 260px;
+  margin-top: 44px;
+  padding-top: 4px;
+  font-size: 9.5pt;
+}
+
+.print-note {
+  font-size: 8.5pt;
+  color: #555;
+  margin-top: 26px;
+  border-top: 1px solid #999;
+  padding-top: 8px;
+  font-style: italic;
+}
+
+.disclaimer {
+  font-size: 8pt;
+  color: #555;
+  margin-top: 30px;
+  border-top: 1px solid #999;
+  padding-top: 8px;
+  line-height: 1.4;
+}
+
+.noprint {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 8px;
+  padding: 14px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.noprint .actions {
+  margin-top: 10px;
+}
+
+button {
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 11pt;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+button.secondary {
+  background: #e8e8e8;
+  color: #1a1a1a;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+@media print {
+  .noprint {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .sheet {
+    margin: 0;
+    padding: 0.75in 0.75in 0.9in 0.75in;
+    box-shadow: none;
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .blank {
+    border-bottom: 1px solid #1a1a1a;
+  }
+}

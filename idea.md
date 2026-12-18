@@ -1,0 +1,6 @@
+Problem: Patients and caregivers must write formal healthcare letters from scratch or pay advocates, and small errors cause denials and delays. Example: a caregiver needs to request a parent's full medical records from a hospital under HIPAA but does not know what details to include, where to send it, or how to word it, so the request sits unanswered for weeks.
+Who: Patients and caregivers managing healthcare paperwork, especially those on fixed incomes who cannot afford advocate fees.
+Today: They write fill-in-the-blank plain-English letters from memory, copy outdated web snippets, or pay advocates $50-$200 per letter. It hurts because letters miss required details, go to the wrong department, take weeks to fix, and cost money families do not have.
+Alternatives: Rocket Lawyer and LegalZoom offer letter templates but require paid subscriptions and are not healthcare-specific. Free template blogs provide one-off PDFs that are outdated, not print-friendly, and lack step-by-step instructions for where to mail or fax each letter.
+Why this wins: Free, printable, healthcare-specific letter templates in plain English with step-by-step filing instructions, no subscription, no account, education only, local-first files anyone can print from a browser.
+VERDICT: BUILD
